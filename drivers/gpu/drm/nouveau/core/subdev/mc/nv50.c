@@ -24,7 +24,7 @@
 
 #include "nv04.h"
 
-static const struct nouveau_mc_intr
+const struct nouveau_mc_intr
 nv50_mc_intr[] = {
 	{ 0x00000001, NVDEV_ENGINE_MPEG },
 	{ 0x00000100, NVDEV_ENGINE_FIFO },
@@ -40,6 +40,13 @@ nv50_mc_intr[] = {
 	{ 0x0002d101, NVDEV_SUBDEV_FB },
 	{},
 };
+
+static void
+nv50_mc_msi_rearm(struct nouveau_mc *pmc)
+{
+	struct nouveau_device *device = nv_device(pmc);
+	pci_write_config_byte(device->pdev, 0x68, 0xff);
+}
 
 int
 nv50_mc_init(struct nouveau_object *object)
@@ -59,5 +66,5 @@ nv50_mc_oclass = &(struct nouveau_mc_oclass) {
 		.fini = _nouveau_mc_fini,
 	},
 	.intr = nv50_mc_intr,
-	.msi_rearm = nv40_mc_msi_rearm,
+	.msi_rearm = nv50_mc_msi_rearm,
 }.base;
