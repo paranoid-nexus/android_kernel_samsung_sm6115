@@ -24,10 +24,11 @@
 #define _PP_INSTANCE_H_
 
 #include "smumgr.h"
-
+#include "hwmgr.h"
 
 struct pp_instance {
 	struct pp_smumgr *smu_mgr;
+	struct pp_hwmgr *hwmgr;
 };
 
 #endif
