@@ -25,10 +25,12 @@
 
 #include "smumgr.h"
 #include "hwmgr.h"
+#include "eventmgr.h"
 
 struct pp_instance {
 	struct pp_smumgr *smu_mgr;
 	struct pp_hwmgr *hwmgr;
+	struct pp_eventmgr *eventmgr;
 };
 
 #endif
