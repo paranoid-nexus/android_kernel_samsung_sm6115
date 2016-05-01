@@ -48,4 +48,7 @@
 #define gvt_dbg_sched(fmt, args...) \
 	DRM_DEBUG_DRIVER("gvt: sched: "fmt, ##args)
 
+#define gvt_dbg_render(fmt, args...) \
+	DRM_DEBUG_DRIVER("gvt: render: "fmt, ##args)
+
 #endif
