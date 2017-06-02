@@ -61,11 +61,7 @@
  *****************************************************************************/
 #include "iwl-drv.h"
 #include "runtime.h"
-
-/* FIXME */
-#define SHARED_MEM_CFG_CMD 0x00
-#define SYSTEM_GROUP 0x2
-#define SHARED_MEM_CFG 0x25
+#include "fw/api/commands.h"
 
 static void iwl_parse_shared_mem_a000(struct iwl_fw_runtime *fwrt,
 				      struct iwl_rx_packet *pkt)
