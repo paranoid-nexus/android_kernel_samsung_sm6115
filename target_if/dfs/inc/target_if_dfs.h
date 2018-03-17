@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017 The Linux Foundation. All rights reserved.
+ * Copyright (c) 2017-2018 The Linux Foundation. All rights reserved.
  *
  *
  * Permission to use, copy, modify, and/or distribute this software for
@@ -31,3 +31,16 @@
  * Return: QDF_STATUS
  */
 QDF_STATUS target_if_register_dfs_tx_ops(struct wlan_lmac_if_tx_ops *tx_ops);
+
+/**
+ * target_if_dfs_get_rx_ops() - Get dfs_rx_ops
+ * @psoc: psoc handle.
+ *
+ * Return: dfs_rx_ops.
+ */
+static inline struct wlan_lmac_if_dfs_rx_ops *
+target_if_dfs_get_rx_ops(struct wlan_objmgr_psoc *psoc)
+{
+	return &psoc->soc_cb.rx_ops.dfs_rx_ops;
+}
+
